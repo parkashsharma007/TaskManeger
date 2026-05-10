@@ -1,0 +1,512 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    font-family: Inter, Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      linear-gradient(135deg, rgba(34, 211, 238, 0.16), transparent 28%),
+      linear-gradient(225deg, rgba(168, 85, 247, 0.18), transparent 34%),
+      linear-gradient(315deg, rgba(34, 197, 94, 0.12), transparent 32%),
+      #070b18;
+    color: #e5eefc;
+  }
+
+  button,
+  a,
+  input {
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+  }
+}
+
+@layer components {
+  .app-shell {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  .app-shell.light-theme {
+    color: #0f172a;
+    background:
+      linear-gradient(135deg, rgba(14, 165, 233, 0.12), transparent 30%),
+      linear-gradient(225deg, rgba(16, 185, 129, 0.12), transparent 34%),
+      #f8fafc;
+  }
+
+  .app-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: linear-gradient(to bottom, black, transparent 78%);
+  }
+
+  .glass-panel {
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(15, 23, 42, 0.42));
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(22px);
+  }
+
+  .premium-input {
+    width: 100%;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(15, 23, 42, 0.62);
+    padding: 13px 16px;
+    color: #f8fafc;
+    outline: none;
+  }
+
+  .premium-input::placeholder {
+    color: #94a3b8;
+  }
+
+  .premium-input:focus {
+    border-color: rgba(34, 211, 238, 0.78);
+    box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.12), 0 0 28px rgba(34, 211, 238, 0.16);
+  }
+
+  .premium-button {
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(135deg, #06b6d4, #7c3aed 52%, #22c55e);
+    padding: 13px 18px;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 14px 36px rgba(124, 58, 237, 0.28);
+  }
+
+  .premium-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 46px rgba(34, 211, 238, 0.28), 0 0 26px rgba(124, 58, 237, 0.26);
+  }
+
+  .premium-button:active {
+    transform: translateY(0) scale(0.99);
+  }
+
+  .ghost-button {
+    display: inline-flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    background: rgba(15, 23, 42, 0.45);
+    padding: 13px 18px;
+    font-weight: 700;
+    color: #cbd5e1;
+  }
+
+  .ghost-button:hover {
+    border-color: rgba(248, 113, 113, 0.5);
+    color: #fecaca;
+    box-shadow: 0 0 24px rgba(248, 113, 113, 0.13);
+  }
+
+  .loader-dot {
+    height: 9px;
+    width: 9px;
+    border-radius: 9999px;
+    background: currentColor;
+    animation: pulseGlow 900ms ease-in-out infinite;
+  }
+
+  .react-calendar {
+    width: 100% !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 22px;
+    background: rgba(15, 23, 42, 0.62) !important;
+    color: #e5eefc;
+    padding: 14px;
+  }
+
+  .react-calendar button {
+    border-radius: 14px;
+    color: #e5eefc;
+  }
+
+  .react-calendar__navigation button {
+    min-height: 42px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .react-calendar__navigation button:enabled:hover,
+  .react-calendar__navigation button:enabled:focus,
+  .react-calendar__tile:enabled:hover,
+  .react-calendar__tile:enabled:focus {
+    background: rgba(34, 211, 238, 0.15) !important;
+  }
+
+  .react-calendar__month-view__weekdays {
+    color: #93c5fd;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .react-calendar__month-view__weekdays abbr {
+    text-decoration: none;
+  }
+
+  .react-calendar__month-view__days__day--neighboringMonth {
+    color: #64748b;
+  }
+
+  .react-calendar__tile {
+    min-height: 74px;
+    padding: 10px 6px !important;
+  }
+
+  .react-calendar__tile--now {
+    background: rgba(124, 58, 237, 0.22) !important;
+  }
+
+  .react-calendar__tile--active {
+    background: linear-gradient(135deg, #06b6d4, #7c3aed) !important;
+    color: white !important;
+  }
+
+  .task-calendar-has-tasks {
+    box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.35);
+  }
+
+  .app-shell.light-theme main {
+    background:
+      linear-gradient(135deg, rgba(14, 165, 233, 0.12), transparent 30%),
+      linear-gradient(225deg, rgba(16, 185, 129, 0.12), transparent 34%),
+      #f8fafc;
+    color: #0f172a;
+  }
+
+  .app-shell.light-theme .glass-panel {
+    border-color: rgba(15, 23, 42, 0.12);
+    background: rgba(255, 255, 255, 0.82);
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .app-shell.light-theme .premium-input {
+    border-color: rgba(100, 116, 139, 0.32) !important;
+    background: rgba(255, 255, 255, 0.94) !important;
+    color: #0f172a !important;
+  }
+
+  .app-shell.light-theme .premium-input::placeholder {
+    color: #64748b !important;
+  }
+
+  .app-shell.light-theme .text-white,
+  .app-shell.light-theme .text-slate-200,
+  .app-shell.light-theme .text-gray-800,
+  .app-shell.light-theme .text-gray-900,
+  .app-shell.light-theme .text-black {
+    color: #0f172a !important;
+  }
+
+  .app-shell.light-theme .text-slate-300,
+  .app-shell.light-theme .text-slate-400,
+  .app-shell.light-theme .text-gray-500,
+  .app-shell.light-theme .text-gray-600,
+  .app-shell.light-theme .text-gray-700 {
+    color: #475569 !important;
+  }
+
+  .app-shell.light-theme .bg-white\/8,
+  .app-shell.light-theme .bg-white\/10,
+  .app-shell.light-theme .bg-white\/6,
+  .app-shell.light-theme .bg-slate-950\/35 {
+    background-color: rgba(241, 245, 249, 0.82) !important;
+  }
+
+  .app-shell.light-theme .react-calendar {
+    border-color: rgba(15, 23, 42, 0.14) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    color: #0f172a;
+  }
+
+  .app-shell.light-theme .react-calendar button,
+  .app-shell.light-theme .react-calendar__navigation button {
+    color: #0f172a;
+  }
+
+  .app-shell.light-theme .react-calendar__month-view__weekdays {
+    color: #0369a1;
+  }
+
+  .app-shell.light-theme .react-calendar__month-view__days__day--neighboringMonth {
+    color: #94a3b8;
+  }
+
+  .app-shell.light-theme aside {
+    color: #0f172a;
+  }
+
+  .app-shell.light-theme aside .text-cyan-200\/70 {
+    color: rgba(8, 145, 178, 0.78) !important;
+  }
+
+  .app-shell.light-theme main input,
+  .app-shell.light-theme main select,
+  .app-shell.light-theme main textarea {
+    border-color: rgba(100, 116, 139, 0.32) !important;
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    color: #0f172a !important;
+  }
+
+  .app-shell.light-theme main option {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  .app-shell aside::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .app-shell aside::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.45);
+  }
+
+  .app-shell aside::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background: linear-gradient(180deg, #22d3ee, #8b5cf6);
+  }
+
+  .app-shell main {
+    background:
+      linear-gradient(135deg, rgba(8, 13, 31, 0.96), rgba(18, 12, 43, 0.94)),
+      #070b18;
+    color: #e5eefc;
+  }
+
+  .app-shell main .bg-white,
+  .app-shell main .bg-gray-50,
+  .app-shell main .bg-gray-100 {
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    background: linear-gradient(145deg, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.52)) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: #e5eefc;
+    backdrop-filter: blur(18px);
+  }
+
+  .app-shell main .text-gray-500,
+  .app-shell main .text-gray-600,
+  .app-shell main .text-gray-700 {
+    color: #cbd5e1 !important;
+  }
+
+  .app-shell main .text-gray-800,
+  .app-shell main .text-gray-900,
+  .app-shell main .text-black {
+    color: #f8fafc !important;
+  }
+
+  .app-shell main input,
+  .app-shell main select,
+  .app-shell main textarea {
+    border-color: rgba(148, 163, 184, 0.3) !important;
+    background-color: rgba(15, 23, 42, 0.68) !important;
+    color: #f8fafc !important;
+  }
+
+  .app-shell main input::placeholder,
+  .app-shell main textarea::placeholder {
+    color: #94a3b8 !important;
+  }
+
+  .app-shell main option {
+    background: #0f172a;
+    color: #f8fafc;
+  }
+
+  body[data-theme="light"] {
+    background:
+      linear-gradient(135deg, rgba(14, 165, 233, 0.12), transparent 30%),
+      linear-gradient(225deg, rgba(16, 185, 129, 0.12), transparent 34%),
+      #f8fafc;
+    color: #0f172a;
+  }
+
+  .app-shell.light-theme main .glass-panel,
+  .app-shell.light-theme aside.glass-panel {
+    border-color: rgba(15, 23, 42, 0.12);
+    background: rgba(255, 255, 255, 0.82) !important;
+    color: #0f172a;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .app-shell.light-theme main .text-white,
+  .app-shell.light-theme main .text-slate-200,
+  .app-shell.light-theme aside .text-white,
+  .app-shell.light-theme aside .text-slate-200 {
+    color: #0f172a !important;
+  }
+
+  .app-shell.light-theme main .text-slate-300,
+  .app-shell.light-theme main .text-slate-400,
+  .app-shell.light-theme aside .text-slate-300,
+  .app-shell.light-theme aside .text-slate-400 {
+    color: #475569 !important;
+  }
+
+  .app-shell.light-theme main input,
+  .app-shell.light-theme main select,
+  .app-shell.light-theme main textarea {
+    border-color: rgba(100, 116, 139, 0.32) !important;
+    background-color: rgba(255, 255, 255, 0.94) !important;
+    color: #0f172a !important;
+  }
+
+  .app-shell.light-theme main input::placeholder,
+  .app-shell.light-theme main textarea::placeholder {
+    color: #64748b !important;
+  }
+
+  .app-shell.light-theme main .bg-white,
+  .app-shell.light-theme main .bg-gray-50,
+  .app-shell.light-theme main .bg-gray-100 {
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    background: rgba(248, 250, 252, 0.92) !important;
+    color: #0f172a !important;
+    box-shadow: none;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* :root {
+  --text: #6b6375;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --code-bg: #f4f3ec;
+  --accent: #aa3bff;
+  --accent-bg: rgba(170, 59, 255, 0.1);
+  --accent-border: rgba(170, 59, 255, 0.5);
+  --social-bg: rgba(244, 243, 236, 0.5);
+  --shadow:
+    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #9ca3af;
+    --text-h: #f3f4f6;
+    --bg: #16171d;
+    --border: #2e303a;
+    --code-bg: #1f2028;
+    --accent: #c084fc;
+    --accent-bg: rgba(192, 132, 252, 0.15);
+    --accent-border: rgba(192, 132, 252, 0.5);
+    --social-bg: rgba(47, 48, 58, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
+  }
+
+  #social .button-icon {
+    filter: invert(1) brightness(2);
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 56px;
+  letter-spacing: -1.68px;
+  margin: 32px 0;
+  @media (max-width: 1024px) {
+    font-size: 36px;
+    margin: 20px 0;
+  }
+}
+h2 {
+  font-size: 24px;
+  line-height: 118%;
+  letter-spacing: -0.24px;
+  margin: 0 0 8px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+p {
+  margin: 0;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+} */
