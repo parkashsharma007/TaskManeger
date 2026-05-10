@@ -3,7 +3,7 @@ import LazyImage from './LazyImage'
 import { useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
 
-const API_URL = 'http://localhost:5000/users'
+const API_URL = 'https://taskmaneger-backend-ko5q.onrender.com/users'
 
 const getProductId = (product) => product?._id || product?.id
 
@@ -62,7 +62,7 @@ const Product = ({ newProducts, setNewProducts }) => {
     const handleAddToCart = async (product) => {
         try {
             const token = localStorage.getItem('token')
-            await fetch("http://localhost:5000/cartUser/addone", {
+            await fetch(`${API_URL}/cartUser/addone`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -98,7 +98,7 @@ const Product = ({ newProducts, setNewProducts }) => {
             console.log(`>>>>>debounceSearch`, debounceSearch);
 
             const response = await fetch(
-                `http://localhost:5000/users/all?searching=${debounceSearch}`,
+                `${API_URL}/users/all?searching=${debounceSearch}`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`

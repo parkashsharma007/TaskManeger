@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { getAuthHeaders, readApiResponse } from './utils/auth'
 
 
+const API_URL = 'https://taskmaneger-backend-ko5q.onrender.com'
+
 const Cart = () => {
     const navigate = useNavigate()
 
@@ -10,7 +12,7 @@ const Cart = () => {
 
     const fetchCart = useCallback(async () => {
         try {
-            const res = await fetch("http://localhost:5000/cartUser/getall", {
+            const res = await fetch(`${API_URL}/cartUser/getall`, {
                 headers: getAuthHeaders()
             })
 
@@ -31,7 +33,7 @@ const Cart = () => {
 
     const fetchdelete = async (id) => {
         try {
-            const res = await fetch(`http://localhost:5000/cartUser/delete/${id}`, {
+            const res = await fetch(`${API_URL}/cartUser/delete/${id}`, {
                 method: "DELETE",
                 headers: getAuthHeaders()
             })

@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import LazyImage from './LazyImage'
 
-const API_URL = 'http://localhost:5000/users'
+const API_URL = 'https://taskmaneger-backend-ko5q.onrender.com/users'
 
 const Home = ({ data }) => {
     // State variables

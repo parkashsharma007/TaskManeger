@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAuthHeaders, getStoredToken, readApiResponse } from './utils/auth';
 
+const API_URL = 'https://taskmaneger-backend-ko5q.onrender.com';
 const Products = () => {
     const [products, setProducts] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -47,7 +48,7 @@ const Products = () => {
         try {
             const formData = new FormData();
             formData.append('file', excelfile);
-            const response = await fetch('http://localhost:5000/products/upload', {
+            const response = await fetch(`${API_URL}/products/upload`, {
                 method: 'POST',
                 headers: {      
 
@@ -73,8 +74,8 @@ const Products = () => {
             setError('');
 
             const endpoint = role === 'admin'
-                ? 'http://localhost:5000/products/admin/all'
-                : 'http://localhost:5000/products/all';
+                ? `${API_URL}/products/admin/all`
+                : `${API_URL}/products/all`;
 
             const response = await fetch(endpoint, {
                 method: 'GET',
@@ -133,7 +134,7 @@ const Products = () => {
                 formData.append('image', productImage);
             }
 
-            const response = await fetch('http://localhost:5000/products/add', {
+            const response = await fetch(`${API_URL}/products/add`, {
                 method: 'POST',
                 headers: getAuthHeaders(),
                 body: formData
@@ -171,7 +172,7 @@ const Products = () => {
                 formData.append('image', editingImage);
             }
 
-            const response = await fetch(`http://localhost:5000/products/update/${editingProduct._id}`, {
+            const response = await fetch(`${API_URL}/products/update/${editingProduct._id}`, {
                 method: 'PATCH',
                 headers: getAuthHeaders(),
                 body: formData
@@ -195,7 +196,7 @@ const Products = () => {
         }
 
         try {
-            const response = await fetch(`http://localhost:5000/products/delete/${productId}`, {
+            const response = await fetch(`${API_URL}/products/delete/${productId}`, {
                 method: 'DELETE',
                 headers: getAuthHeaders()
             });
@@ -215,7 +216,7 @@ const Products = () => {
         }
 
         try {
-            const response = await fetch(`http://localhost:5000/products/permanent-delete/${productId}`, {
+            const response = await fetch(`${API_URL}/products/permanent-delete/${productId}`, {
                 method: 'DELETE',
                 headers: getAuthHeaders()
             });
@@ -230,7 +231,7 @@ const Products = () => {
 
     const handleRestoreProduct = async (productId) => {
         try {
-            const response = await fetch(`http://localhost:5000/products/restore/${productId}`, {
+            const response = await fetch(`${API_URL}/products/restore/${productId}`, {
                 method: 'PATCH',
                 headers: {
                     'Content-Type': 'application/json',

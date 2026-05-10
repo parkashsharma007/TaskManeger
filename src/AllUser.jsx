@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { getAuthHeaders, getStoredToken, readApiResponse } from './utils/auth'
 
-const API_URL = 'http://localhost:5000/auth'
+const API_URL = 'https://taskmaneger-backend-ko5q.onrender.com/auth'
 
 const AllUser = () => {
   const loginUser = JSON.parse(localStorage.getItem('user') || '{}')
